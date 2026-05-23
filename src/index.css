@@ -1,0 +1,160 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Poppins", "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  /* Redefining indigo to match the beautiful deep Indigo-Purple-Pink suite */
+  --color-indigo-50: #eef2ff;
+  --color-indigo-100: #e0e7ff;
+  --color-indigo-200: #c7d2fe;
+  --color-indigo-300: #a5b4fc;
+  --color-indigo-400: #818cf8;
+  --color-indigo-500: #6366f1;
+  --color-indigo-600: #4f46e5;
+  --color-indigo-700: #4338ca;
+  --color-indigo-800: #3730a3;
+  --color-indigo-900: #312e81;
+  --color-indigo-950: #1e1b4b;
+
+  /* Adding custom cute pink/purple values */
+  --color-pink-50: #fdf2f8;
+  --color-pink-100: #fce7f3;
+  --color-pink-200: #fbcfe8;
+  --color-pink-300: #f9a8d4;
+  --color-pink-400: #f472b6;
+  --color-pink-500: #ec4899;
+  --color-pink-600: #db2777;
+  --color-purple-500: #a855f7;
+  --color-purple-600: #9333ea;
+
+  /* Remapping general grays to match the rich pinkish-blue slate style */
+  --color-gray-50: #fafafc;
+  --color-gray-100: #f5f5f9;
+  --color-gray-150: #ededf5;
+  --color-gray-200: #e6e6f0;
+  --color-gray-205: #d4d4e2;
+  --color-gray-300: #cbcbd6;
+  --color-gray-400: #9da1b0;
+  --color-gray-450: #7b7f94;
+  --color-gray-500: #717588;
+  --color-gray-550: #555866;
+  --color-gray-600: #4d5160;
+  --color-gray-700: #343742;
+  --color-gray-750: #23252e;
+  --color-gray-800: #1b1c24;
+  --color-gray-855: #111217;
+  --color-gray-850: #111217;
+  --color-gray-900: #0d0d12;
+  --color-gray-905: #0d0d12;
+  --color-gray-950: #060608;
+}
+
+@layer base {
+  body {
+    @apply font-sans antialiased bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 selection:bg-pink-200 selection:text-pink-900;
+  }
+}
+
+/* Cute glassmorphism panel styles */
+.glass-panel {
+  @apply bg-white/75 dark:bg-gray-900/75 backdrop-blur-xl border border-white/40 dark:border-white/5 shadow-xl shadow-indigo-100/10 dark:shadow-black/20;
+}
+
+.glass-nav {
+  @apply bg-white/70 dark:bg-gray-950/70 backdrop-blur-xl border-b border-indigo-100/30 dark:border-white/5;
+}
+
+.cute-shadow {
+  box-shadow: 0 10px 30px -10px rgba(99, 102, 241, 0.15), 0 4px 12px -2px rgba(236, 72, 153, 0.05);
+}
+
+.cute-shadow-hover:hover {
+  box-shadow: 0 20px 40px -15px rgba(99, 102, 241, 0.25), 0 8px 16px -2px rgba(236, 72, 153, 0.1);
+  transform: translateY(-4px);
+}
+
+/* Customized scrollbar ergonomics */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-indigo-100 dark:bg-gray-800/80 rounded-full hover:bg-pink-200 dark:hover:bg-indigo-900 transition-colors;
+}
+
+/* Aesthetic Micro transitions and micro animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes bounceShort {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 15px 1px rgba(99, 102, 241, 0.15), 0 0 5px 0px rgba(236, 72, 153, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 25px 4px rgba(99, 102, 241, 0.4), 0 0 10px 2px rgba(236, 72, 153, 0.3);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-bounce-short {
+  animation: bounceShort 2.2s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spinSlow 12s linear infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 2.5s ease-in-out infinite;
+}

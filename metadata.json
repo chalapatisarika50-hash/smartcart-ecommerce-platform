@@ -1,0 +1,6 @@
+{
+  "name": "SmartCart E-Commerce Platform",
+  "description": "A feature-rich full-stack e-commerce platform with intuitive user shopping, cart features, wishlist, order history, and an advanced dashboard for store administrators.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
